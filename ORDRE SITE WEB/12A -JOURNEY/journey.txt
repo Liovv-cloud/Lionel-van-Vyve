@@ -23,6 +23,24 @@
 #  la page du site (servie via lancer_serveur_local.bat).
 # ======================================================================
 
+### realvisuals-gent
+CATEGORIE: PROFESSIONNEL
+DATE: 2026-09
+LAT: 51.05
+LON: 3.72
+LIEU_FR: Gand, Belgique
+LIEU_EN: Ghent, Belgium
+LIEU_NL: Gent, België
+PERIODE_FR: Depuis septembre 2026
+PERIODE_EN: Since September 2026
+PERIODE_NL: Sinds september 2026
+TITRE_FR: R&D - Gaussian Splatting, Vision par ordinateur & SIG (RealVisuals)
+TITRE_EN: R&D - Gaussian Splatting, Computer Vision & GIS (RealVisuals)
+TITRE_NL: R&D - Gaussian Splatting, Computer Vision & GIS (RealVisuals)
+DESC_FR: Chez RealVisuals, à Gand, depuis septembre 2026. Recherche et développement autour du Gaussian Splatting (reconstruction et rendu 3D à partir d'images), de la vision par ordinateur et des SIG : traitement de données spatiales, extraction automatique d'informations à partir d'images et de modèles 3D.
+DESC_EN: At RealVisuals in Ghent since September 2026. Research and development on Gaussian Splatting (3D reconstruction and rendering from images), computer vision and GIS: spatial data processing and automatic information extraction from images and 3D models.
+DESC_NL: Bij RealVisuals in Gent sinds september 2026. Onderzoek en ontwikkeling rond Gaussian Splatting (3D-reconstructie en rendering vanuit beelden), computer vision en GIS: verwerking van ruimtelijke data en automatische informatie-extractie uit beelden en 3D-modellen.
+
 ### zinneke-parade
 CATEGORIE: VOLONTARIAT
 DATE: 2026-05
