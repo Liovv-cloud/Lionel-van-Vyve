@@ -34,12 +34,12 @@ LIEU_NL: Gent, België
 PERIODE_FR: Depuis septembre 2026
 PERIODE_EN: Since September 2026
 PERIODE_NL: Sinds september 2026
-TITRE_FR: R&D - Gaussian Splatting, Vision par ordinateur & SIG (RealVisuals)
-TITRE_EN: R&D - Gaussian Splatting, Computer Vision & GIS (RealVisuals)
-TITRE_NL: R&D - Gaussian Splatting, Computer Vision & GIS (RealVisuals)
-DESC_FR: Chez RealVisuals, à Gand, depuis septembre 2026. Recherche et développement autour du Gaussian Splatting (reconstruction et rendu 3D à partir d'images), de la vision par ordinateur et des SIG : traitement de données spatiales, extraction automatique d'informations à partir d'images et de modèles 3D.
-DESC_EN: At RealVisuals in Ghent since September 2026. Research and development on Gaussian Splatting (3D reconstruction and rendering from images), computer vision and GIS: spatial data processing and automatic information extraction from images and 3D models.
-DESC_NL: Bij RealVisuals in Gent sinds september 2026. Onderzoek en ontwikkeling rond Gaussian Splatting (3D-reconstructie en rendering vanuit beelden), computer vision en GIS: verwerking van ruimtelijke data en automatische informatie-extractie uit beelden en 3D-modellen.
+TITRE_FR: Scan sur site (RIEGL, FARO, NavVis VLX) & R&D - Gaussian Splatting, Vision par ordinateur, SIG (RealVisuals)
+TITRE_EN: On-site Scanning (RIEGL, FARO, NavVis VLX) & R&D - Gaussian Splatting, Computer Vision, GIS (RealVisuals)
+TITRE_NL: Scannen op locatie (RIEGL, FARO, NavVis VLX) & R&D - Gaussian Splatting, Computer Vision, GIS (RealVisuals)
+DESC_FR: Chez RealVisuals, à Gand, depuis septembre 2026. Scan sur site avec les scanners stationnaires FARO Focus et RIEGL et le scanner mobile NavVis VLX (que j'utilise depuis longtemps). Recherche et développement autour du Gaussian Splatting (reconstruction et rendu 3D à partir d'images), de la vision par ordinateur et des SIG : traitement de données spatiales, extraction automatique d'informations à partir d'images et de modèles 3D.
+DESC_EN: At RealVisuals in Ghent since September 2026. On-site scanning with FARO Focus and RIEGL stationary scanners and the NavVis VLX mobile scanner (which I have used for a long time). Research and development on Gaussian Splatting (3D reconstruction and rendering from images), computer vision and GIS: spatial data processing and automatic information extraction from images and 3D models.
+DESC_NL: Bij RealVisuals in Gent sinds september 2026. Scannen op locatie met stationaire FARO Focus- en RIEGL-scanners en de mobiele NavVis VLX-scanner (die ik al lang gebruik). Onderzoek en ontwikkeling rond Gaussian Splatting (3D-reconstructie en rendering vanuit beelden), computer vision en GIS: verwerking van ruimtelijke data en automatische informatie-extractie uit beelden en 3D-modellen.
 
 ### zinneke-parade
 CATEGORIE: VOLONTARIAT

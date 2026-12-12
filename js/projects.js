@@ -184,17 +184,17 @@ const PROJECT_OVERRIDES = {
   "2_SURVEY/2023_NAVVIS VLX - SLAM": {
     tag: "Scan Mobile · Navvis",
     desc: {
-      fr: "Utilisation du scanner mobile Navvis VLX pour la capture de nuages de points denses en intérieur. Technologie SLAM (Simultaneous Localization and Mapping). Reconstruction de plans et de maquettes numériques à partir des données. Le VLX2 embarque un capteur photo 360° intégré, capturant simultanément géométrie et image.",
-      en: "Use of the Navvis VLX mobile scanner for dense indoor point cloud capture. SLAM (Simultaneous Localization and Mapping) technology. Reconstruction of floor plans and digital models from the captured data. The VLX2 features a built-in 360° camera sensor, capturing geometry and imagery simultaneously.",
-      nl: "Gebruik van de Navvis VLX mobiele scanner voor dichte binnenshuis puntenwolkopname. SLAM-technologie (Simultaneous Localization and Mapping). Reconstructie van plattegronden en digitale modellen op basis van de vastgelegde gegevens. De VLX2 beschikt over een geïntegreerde 360°-camerasensor die geometrie en beeld tegelijk vastlegt."
+      fr: "Utilisation du scanner mobile Navvis VLX pour la capture de nuages de points denses en intérieur. Scanner que j'utilise depuis de nombreuses années, notamment chez Rigaux et chez RealVisuals. Technologie SLAM (Simultaneous Localization and Mapping). Reconstruction de plans et de maquettes numériques à partir des données. Le VLX2 embarque un capteur photo 360° intégré, capturant simultanément géométrie et image.",
+      en: "Use of the Navvis VLX mobile scanner for dense indoor point cloud capture. A scanner I have used for many years, notably at Rigaux and at RealVisuals. SLAM (Simultaneous Localization and Mapping) technology. Reconstruction of floor plans and digital models from the captured data. The VLX2 features a built-in 360° camera sensor, capturing geometry and imagery simultaneously.",
+      nl: "Gebruik van de Navvis VLX mobiele scanner voor dichte binnenshuis puntenwolkopname. Een scanner die ik al vele jaren gebruik, met name bij Rigaux en bij RealVisuals. SLAM-technologie (Simultaneous Localization and Mapping). Reconstructie van plattegronden en digitale modellen op basis van de vastgelegde gegevens. De VLX2 beschikt over een geïntegreerde 360°-camerasensor die geometrie en beeld tegelijk vastlegt."
     }
   },
   "2_SURVEY/2023_STATIONARY SCANNING": {
-    tag: "Scan 3D · Stationnaire",
+    tag: "Scan 3D · Stationnaire · RIEGL · FARO",
     desc: {
-      fr: "Acquisition par scanner laser stationnaire (scan fixe). Mise en station, visées sur cibles réflectorisées et recalage de nuages de points multiples. Comparaison photogrammétrie/LiDAR pour validation des données.",
-      en: "Acquisition via stationary laser scanner (fixed scan). Station setup, sightings on reflective targets, and registration of multiple point clouds. Photogrammetry/LiDAR comparison for data validation.",
-      nl: "Acquisitie via stationaire laserscanner (vaste scan). Stationsopstelling, waarnemingen op reflectordoelwitten en registratie van meerdere puntenwolken. Vergelijking fotogrammetrie/LiDAR voor gegevensvalidatie."
+      fr: "Acquisition par scanner laser stationnaire (scan fixe), avec les scanners FARO Focus (idéal pour les détails petits et complexes) et RIEGL (idéal pour les grands espaces ouverts), utilisés en scan sur site chez RealVisuals et chez Geotop pour les projets où chaque détail compte (restauration historique, ingénierie de précision). Mise en station, visées sur cibles réflectorisées et recalage de nuages de points multiples. Comparaison photogrammétrie/LiDAR pour validation des données.",
+      en: "Acquisition via stationary laser scanner (fixed scan), with FARO Focus (ideal for small, complex details) and RIEGL (ideal for large, open spaces) scanners, used for on-site scanning at RealVisuals and at Geotop on projects where every detail counts (historic restoration, precision engineering). Station setup, sightings on reflective targets, and registration of multiple point clouds. Photogrammetry/LiDAR comparison for data validation.",
+      nl: "Acquisitie via stationaire laserscanner (vaste scan), met FARO Focus (ideaal voor kleine en complexe details) en RIEGL (ideaal voor grote en open ruimtes), gebruikt voor scannen op locatie bij RealVisuals en bij Geotop bij projecten waar elk detail telt (historische restauratie, precisie-engineering). Stationsopstelling, waarnemingen op reflectordoelwitten en registratie van meerdere puntenwolken. Vergelijking fotogrammetrie/LiDAR voor gegevensvalidatie."
     }
   },
   "2_SURVEY/2023_REAL ESTATE AND VIRTUAL TOURS": {
