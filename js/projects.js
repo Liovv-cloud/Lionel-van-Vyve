@@ -214,11 +214,11 @@ const PROJECT_OVERRIDES = {
     }
   },
   "2_SURVEY/SURVEY - GEOTOP": {
-    tag: "Station Totale · Géotop",
+    tag: "Station Totale · Scan 3D · Géotop",
     desc: {
-      fr: "Relevés topographiques avec station totale et logiciel Géotop. Calcul de coordonnées, report de points et production de plans topographiques de précision.",
-      en: "Topographic surveys using total station and Géotop software. Coordinate computation, point staking, and production of precision topographic plans.",
-      nl: "Topografische opnames met totaalstation en Géotop-software. Coördinatenberekening, puntenuitstekking en productie van nauwkeurige topografische plannen."
+      fr: "Relevés topographiques avec station totale et logiciel Géotop. Calcul de coordonnées, report de points et production de plans topographiques de précision. Utilisation des appareils de la société, dont des scanners laser 3D.",
+      en: "Topographic surveys using total station and Géotop software. Coordinate computation, point staking, and production of precision topographic plans. Use of the company's equipment, including 3D laser scanners.",
+      nl: "Topografische opnames met totaalstation en Géotop-software. Coördinatenberekening, puntenuitstekking en productie van nauwkeurige topografische plannen. Gebruik van de apparatuur van het bedrijf, waaronder 3D-laserscanners."
     }
   },
   "3_ARCHITECTURE/2026_SINGLE-FAMILY HOUSING – HOUSE IN BRUSSELS – PLANS+SCAN+BIM": {

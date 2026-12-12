@@ -76,7 +76,9 @@ function parseJourneyTxt(text) {
         location: { fr: f.LIEU_FR || "", en: f.LIEU_EN || "", nl: f.LIEU_NL || "" },
         year: { fr: f.PERIODE_FR || "", en: f.PERIODE_EN || "", nl: f.PERIODE_NL || "" },
         title: { fr: f.TITRE_FR || "", en: f.TITRE_EN || "", nl: f.TITRE_NL || "" },
-        desc: { fr: f.DESC_FR || "", en: f.DESC_EN || "", nl: f.DESC_NL || "" }
+        desc: { fr: f.DESC_FR || "", en: f.DESC_EN || "", nl: f.DESC_NL || "" },
+        site: /^https?:\/\//i.test(f.SITE || "") ? f.SITE : "",
+        siteType: (f.SITE_TYPE || "").toUpperCase()
       };
     });
 
@@ -502,6 +504,19 @@ function initJourneyPanel() {
     targetRotX = Math.max(-ROT_X_MAX, Math.min(ROT_X_MAX, targetRotX));
   }
 
+  // Bouton lien vers le site / l'article / la fiche de l'organisation (champ SITE de journey.txt)
+  const SITE_LABELS = {
+    SITE:    { fr: 'Voir le site',      en: 'Visit website',  nl: 'Bezoek website' },
+    ARTICLE: { fr: "Lire l'article",    en: 'Read the article', nl: 'Lees het artikel' },
+    FICHE:   { fr: 'Voir la fiche',     en: 'View the listing', nl: 'Bekijk de vermelding' }
+  };
+  function siteLinkHtml(exp, lang) {
+    if (!exp.site) return '';
+    const labels = SITE_LABELS[exp.siteType] || SITE_LABELS.SITE;
+    const href = exp.site.replace(/"/g, '&quot;');
+    return `<a class="journey-site-link" href="${href}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${labels[lang] || labels.en} ↗</a>`;
+  }
+
   // ── GESTION DE LA TIMELINE DE GAUCHE (filtrée par l'onglet catégorie actif) ──
   function buildTimeline() {
     const lang = document.body.getAttribute('data-lang') || 'en';
@@ -519,6 +534,7 @@ function initJourneyPanel() {
           <h3 class="journey-title">${exp.title[lang]}</h3>
           <span class="journey-place">📍 ${exp.location[lang]}</span>
           <p class="journey-desc">${exp.desc[lang] || ''}</p>
+          ${siteLinkHtml(exp, lang)}
         </div>`;
 
       el.addEventListener('click', () => {

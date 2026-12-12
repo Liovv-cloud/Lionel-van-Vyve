@@ -3079,3 +3079,5 @@ body.show-11C .label-11B {
     display: none;
   }
 }
+.journey-site-link {display:inline-block;margin-top:8px;padding:4px 12px;border:1px solid currentColor;border-radius:999px;font-size:.85em;text-decoration:none;color:inherit;opacity:.85;}
+.journey-site-link:hover {opacity:1;text-decoration:underline;}
