@@ -555,11 +555,7 @@ function buildProjectsHTML() {
               <p class="proj-lb-desc" id="projLbDesc"></p>
             </div>
             
-            <div class="proj-lb-footer">
-              <span class="lang-fr">📍 Région de Bruxelles / Wallonie</span>
-              <span class="lang-en">📍 Brussels Area / Wallonia</span>
-              <span class="lang-nl">📍 Brussels Gewest / Wallonië</span>
-            </div>
+            <div class="proj-lb-footer" id="projLbLoc" style="display:none"></div>
           </div>
         </div>
       </div>
@@ -725,10 +721,52 @@ function openLightboxFromCard(card) {
   document.getElementById('projLbTitle').textContent = proj.title;
   document.getElementById('projLbTag').textContent = proj.tag;
   updateLightboxDesc();
+  updateLightboxLocation();
   updateLightboxMedia();
 
   document.getElementById('projLightbox').classList.remove('hidden');
   setTimeout(() => document.getElementById('projLightbox').classList.add('proj-lb-visible'), 10);
+}
+
+/* Lieu affiché en bas de la fenêtre projet : propre à chaque projet (jamais un lieu fixe).
+   Règles confirmées par Lionel : Géomatique = Wallonie (Grande Muraille Verte = Afrique) ;
+   Topographie = Belgique (Nibiischii = Canada) ; Architecture = lieu du titre ;
+   Vidéo / Musée / Recherche = lieu cité dans le texte du projet ; sans lieu connu, rien n'est affiché. */
+const PROJECT_LOCATIONS = {
+  '1_GEOMATIQUE': { fr: 'Wallonie, Belgique', en: 'Wallonia, Belgium', nl: 'Wallonië, België' },
+  '1_GEOMATIQUE/2026_REMOTE SENSING': { fr: 'Afrique (Sahel)', en: 'Africa (Sahel)', nl: 'Afrika (Sahel)' },
+  '2_SURVEY': { fr: 'Belgique', en: 'Belgium', nl: 'België' },
+  '2_SURVEY/2022_RESERVE NIBIISCHII – CENSUS': { fr: 'Canada', en: 'Canada', nl: 'Canada' },
+  '3_ARCHITECTURE/2026_SINGLE-FAMILY HOUSING – HOUSE IN BRUSSELS – PLANS+SCAN+BIM': { fr: 'Bruxelles', en: 'Brussels', nl: 'Brussel' },
+  '3_ARCHITECTURE/2025_COMMERCIAL BUILDING AND 3D SCAN – BRUSSELS – BIM MODEL': { fr: 'Bruxelles', en: 'Brussels', nl: 'Brussel' },
+  '3_ARCHITECTURE/2020_COLLECTIVE HOUSING – SLAB-TYPE BUILDING PROJECT – BRUSSELS – REHABILITATION AND RESTRUCTURING': { fr: 'Bruxelles', en: 'Brussels', nl: 'Brussel' },
+  '3_ARCHITECTURE/2023_SINGLE-FAMILY HOUSE – ZAVENTEM': { fr: 'Zaventem', en: 'Zaventem', nl: 'Zaventem' },
+  '3_ARCHITECTURE/2020_SINGLE-FAMILY HOUSING – HOUSE PROJECT IN TOURNAI': { fr: 'Tournai', en: 'Tournai', nl: 'Doornik' },
+  '3_ARCHITECTURE/2019_SCHOOL CONSTRUCTION IN TOGO': { fr: 'Togo', en: 'Togo', nl: 'Togo' },
+  '5_MUSEE/2022_MUSEUM GUIDE AND LECTURER': { fr: "Péronne, France (Historial)", en: "Péronne, France (Historial)", nl: "Péronne, Frankrijk (Historial)" },
+  '4_VIDEO/2024_MAGNOLIA': { fr: "Jette, Bruxelles, Belgique", en: "Jette, Brussels, Belgium", nl: "Jette, Brussel, België" },
+  '5_MUSEE/2022_COMIC STRIP – CHATRLIE': { fr: "Péronne, France (Historial)", en: "Péronne, France (Historial)", nl: "Péronne, Frankrijk (Historial)" },
+  '5_MUSEE/2022_FURNITURE ARRANGEMENT': { fr: "Péronne, France (Historial)", en: "Péronne, France (Historial)", nl: "Péronne, Frankrijk (Historial)" },
+  '4_VIDEO/2023_LE CIMETIERE MARIN': { fr: "Saint-Jean-de-l'Île-d'Orléans, Québec, Canada", en: "Saint-Jean-de-l'Île-d'Orléans, Quebec, Canada", nl: "Saint-Jean-de-l'Île-d'Orléans, Quebec, Canada" },
+  '4_VIDEO/2022_CRASSIERS': { fr: "Saint-Étienne, France", en: "Saint-Étienne, France", nl: "Saint-Étienne, Frankrijk" },
+  "4_VIDEO/2022_LES COULISSES DE L'HISTORIAL": { fr: "Péronne, France", en: "Péronne, France", nl: "Péronne, Frankrijk" },
+  '5_MUSEE/2022_ SCAVENGER HUNT – MYSMARTJOURNEY': { fr: "Château-Richer, Québec, Canada", en: "Château-Richer, Quebec, Canada", nl: "Château-Richer, Quebec, Canada" },
+  '5_MUSEE/2022_PASSAGES INSOLITES': { fr: "Québec, Canada", en: "Quebec City, Canada", nl: "Quebec, Canada" },
+  '5_MUSEE/2021_QUEIXOPERRA MUSEUM': { fr: "Queixoperra, Mação, Portugal", en: "Queixoperra, Mação, Portugal", nl: "Queixoperra, Mação, Portugal" },
+  '6_RECHERCHE/2026_THESIS ON 3D MODEL FEATURE EXTRACTATIONS': { fr: "Rapa Nui (Île de Pâques)", en: "Rapa Nui (Easter Island)", nl: "Rapa Nui (Paaseiland)" },
+  '6_RECHERCHE/2022_ARTICLE ON THE HOUSE AT CÔTE-DE-BEAUPRÉ': { fr: "Côte-de-Beaupré, Québec, Canada", en: "Côte-de-Beaupré, Quebec, Canada", nl: "Côte-de-Beaupré, Quebec, Canada" },
+  '6_RECHERCHE/2022_RESEARCH ON EUROPEAN IDENTITY': { fr: "Europe", en: "Europe", nl: "Europa" }
+};
+
+function updateLightboxLocation() {
+  const el = document.getElementById('projLbLoc');
+  if (!el || !currentProject) return;
+  const folder = currentProject.folder || '';
+  const loc = PROJECT_LOCATIONS[folder] || PROJECT_LOCATIONS[folder.split('/')[0]];
+  if (!loc || (folder.startsWith('3_') && !PROJECT_LOCATIONS[folder])) { el.style.display = 'none'; el.textContent = ''; return; }
+  const lang = currentLang();
+  el.textContent = '📍 ' + (loc[lang] || loc.en);
+  el.style.display = '';
 }
 
 function updateLightboxDesc() {
