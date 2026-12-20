@@ -359,7 +359,9 @@ function initSkillsPanel() {
   ttClose.addEventListener('click', hideTooltip);
   tooltip.addEventListener('click', e => { if (e.target === tooltip) hideTooltip(); });
 
+  let lastFocus = null; // 2026-12-20: focus goes into the dialog and back
   function openPanel() {
+    lastFocus = document.activeElement;
     if (window.lenisInstance) window.lenisInstance.stop();
     document.documentElement.classList.add('panel-open', 'skills-open');
     document.body.classList.add('panel-open', 'skills-open');
@@ -369,6 +371,7 @@ function initSkillsPanel() {
     screenEl.innerHTML = '<div class="skills-loading">…</div>';
     overlay.classList.remove('hidden');
     overlay.classList.add('visible');
+    setTimeout(() => closeBtn.focus(), 50);
 
     loadSkillsData().then(() => buildFolders());
   }
@@ -376,6 +379,7 @@ function initSkillsPanel() {
   function closePanel() {
     overlay.classList.remove('visible');
     overlay.classList.add('hidden');
+    setTimeout(() => { if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus(); }, 400);
     document.documentElement.classList.remove('panel-open', 'skills-open');
     document.body.classList.remove('panel-open', 'skills-open');
     hideTooltip();
@@ -386,6 +390,9 @@ function initSkillsPanel() {
   }
 
   closeBtn.addEventListener('click', closePanel);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !overlay.classList.contains('hidden')) closePanel();
+  });
   overlay.addEventListener('click', e => { if (e.target === overlay) closePanel(); });
 
   // Rebuild on language change (menu déroulant EN / FR / NL)

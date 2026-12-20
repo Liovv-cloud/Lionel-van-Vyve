@@ -855,7 +855,11 @@ function closeLightbox() {
 
 function projectsKeyHandler(e) {
   const lb = document.getElementById('projLightbox');
-  if (!lb || lb.classList.contains('hidden')) return;
+  if (!lb || lb.classList.contains('hidden')) {
+    // 2026-12-20: Escape also closes the Projects panel (as Journey / Skills)
+    if (e.key === 'Escape' && document.body.classList.contains('projects-open')) closeProjects();
+    return;
+  }
   if (e.key === 'ArrowLeft') moveLightbox(-1);
   if (e.key === 'ArrowRight') moveLightbox(1);
   if (e.key === 'Escape') closeLightbox();

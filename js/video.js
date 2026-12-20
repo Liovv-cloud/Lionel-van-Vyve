@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const siteNav = document.getElementById('siteNav');
   const stepNav = document.getElementById('stepNav');
   const jumpToBureauBtn = document.getElementById('jumpToBureauBtn');
+  const contactNavBtn = document.getElementById('contactNavBtn');
   const soundToggleBtn = document.getElementById('soundToggleBtn');
 
   // Indicateur "Scroll ↓" affiché pendant la lecture des vidéos 5/7/9
@@ -124,8 +125,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const isStatic =
         (p < SEG_INTRO_END && currentIntroStep >= 4) ||
         (p >= SEG_INTRO_END && p < SEG1_END && videoStates.v5 === 'done') ||
-        (p >= SEG1_END && p < SEG2_END && videoStates.v7 === 'done') ||
-        (p >= SEG2_END && p < SEG3_END && videoStates.v9 === 'done');
+        (p >= SEG1_END && p < SEG2_END && videoStates.v7 === 'done');
+      // 2026-12-20 (D6 fix 3): no scroll hint on the desk (image 10) - it covered the
+      // keyboard zone; the bottom bar (Contact) already leads on.
 
       if (isStatic && currentIntroStep >= 4 && currentSegment !== 4) {
         videoScrollHint.classList.add('visible');
@@ -363,7 +365,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const nowMuted = !(window.AmbientSound && window.AmbientSound.isMuted());
       if (window.AmbientSound) window.AmbientSound.setMuted(nowMuted);
       soundToggleBtn.setAttribute('aria-pressed', String(!nowMuted));
-      soundToggleBtn.textContent = nowMuted ? '🔇' : '🔊';
+      soundToggleBtn.classList.toggle('is-muted', nowMuted);
 
       // Synchroniser le son de toutes les vidéos avec le bouton
       [video1, video3, video5, video7, video9, video13].forEach(v => {
@@ -430,6 +432,17 @@ document.addEventListener('DOMContentLoaded', () => {
       stopBureauDemo(false);
       if (typeof window.openProjects === 'function') window.openProjects();
     });
+  });
+
+  // 2026-12-20 (accessibility review): keyboard access to the 6 desk targets
+  // (role="button" tabindex="0" in index.html). Mouse and touch are unchanged.
+  [zone11A_map, zone11A_globe, zone11B_screen, zone11B_controls, zone11C_shelf, zone11C_station].forEach(zone => {
+    if (!zone) return;
+    zone.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zone.click(); }
+    });
+    zone.addEventListener('focus', () => zone.dispatchEvent(new Event('mouseenter')));
+    zone.addEventListener('blur', () => zone.dispatchEvent(new Event('mouseleave')));
   });
 
   /* ──────────────────────────────────────────────────────────────
@@ -577,10 +590,20 @@ document.addEventListener('DOMContentLoaded', () => {
   // Vidéo 13 : lecture automatique une seule fois (comme les vidéos d'intro 1 et 3),
   // pas de scroll-scrubbing ici — plus fiable. À la fin, affiche l'image 14 (téléphone).
   if (video13) {
+    // 2026-12-20 (D6 fix 1): contacts shown directly after the phone video, no extra click.
+    // 2026-12-20 (D9): reduced motion -> no phone video, contacts at once
+    video13.addEventListener('play', () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video13.pause(); video13.dispatchEvent(new Event('ended'));
+      }
+    });
     video13.addEventListener('ended', () => {
       video13.classList.add('hidden');
-      img14.classList.remove('hidden');
-      telClickZone.classList.remove('hidden');
+      telRevealed = true;
+      img14.classList.add('hidden');
+      telClickZone.classList.add('hidden');
+      img15.classList.remove('hidden');
+      info15.classList.remove('hidden');
     });
   }
 
@@ -609,6 +632,10 @@ document.addEventListener('DOMContentLoaded', () => {
     start: 'top top',
     end: 'bottom bottom',
     onUpdate: (self) => {
+      // 2026-12-20: while Journey / Skills / Projects is open the page is locked
+      // (overflow hidden -> scroll 0); ignore that fake jump to the intro, which
+      // used to hide the white vignette around the desk (also on the live site).
+      if (document.body.classList.contains('panel-open')) return;
       if (currentIntroStep < 4) {
         window.scrollTo(0, 0);
         if (mobileVignette) mobileVignette.classList.add('hidden');
@@ -658,8 +685,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const isStaticImage =
         (p < SEG_INTRO_END && currentIntroStep >= 4) ||
         (p >= SEG_INTRO_END && p < SEG1_END && videoStates.v5 === 'done') ||
-        (p >= SEG1_END && p < SEG2_END && videoStates.v7 === 'done') ||
-        (p >= SEG2_END && p < SEG3_END && videoStates.v9 === 'done');
+        (p >= SEG1_END && p < SEG2_END && videoStates.v7 === 'done');
+      // 2026-12-20 (D6 fix 3): no scroll hint on the desk (image 10) - it covered the
+      // keyboard zone; the bottom bar (Contact) already leads on.
 
       if (isStaticImage) {
         resetIdleScrollHint();
@@ -1011,19 +1039,28 @@ document.addEventListener('DOMContentLoaded', () => {
       activateSlide(slideScroll4);
       video13Played = true;
 
-      if (img14) img14.classList.remove('hidden');
-      if (telClickZone) telClickZone.classList.remove('hidden');
-      if (telRevealed) {
-        if (img14) img14.classList.add('hidden');
-        if (telClickZone) telClickZone.classList.add('hidden');
-        if (img15) img15.classList.remove('hidden');
-        if (info15) info15.classList.remove('hidden');
-      }
+      // 2026-12-20 (D6 fix 1): contact step opens on the contacts directly.
+      telRevealed = true;
+      if (img14) img14.classList.add('hidden');
+      if (telClickZone) telClickZone.classList.add('hidden');
+      if (img15) img15.classList.remove('hidden');
+      if (info15) info15.classList.remove('hidden');
       if (bureauLayer) bureauLayer.classList.add('hidden');
 
       const targetY = start + 0.999 * (end - start);
       window.scrollTo(0, targetY);
     }
+  }
+
+  // 2026-12-20 (D6 fix 1): persistent Contact button in the bottom bar -> contact step.
+  const lookingContactBtn = document.getElementById('lookingContactBtn');
+  if (lookingContactBtn) lookingContactBtn.addEventListener('click', () => goToStep(5));
+  // 2026-12-20 (D9): reduced motion -> no intro animation (jump to the first card)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches && skipIntroBtn) {
+    setTimeout(() => skipIntroBtn.click(), 300);
+  }
+  if (contactNavBtn) {
+    contactNavBtn.addEventListener('click', () => goToStep(5));
   }
 
   stepNavItems.forEach((item) => {

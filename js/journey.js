@@ -586,12 +586,15 @@ function initJourneyPanel() {
   }
 
   // ── OUVRIR / FERMER ──
+  let lastFocus = null; // 2026-12-20: focus goes into the dialog and back
   function openJourney() {
+    lastFocus = document.activeElement;
     if (window.lenisInstance) window.lenisInstance.stop();
     document.documentElement.classList.add('panel-open', 'journey-open');
     document.body.classList.add('panel-open', 'journey-open');
     overlay.classList.remove('hidden');
     overlay.classList.add('visible');
+    setTimeout(() => closeBtn.focus(), 50);
     timelineEl.innerHTML = '<div class="journey-loading">…</div>';
 
     loadJourneyData().then(data => {
@@ -612,6 +615,7 @@ function initJourneyPanel() {
   function closeJourney() {
     overlay.classList.remove('visible');
     overlay.classList.add('hidden');
+    setTimeout(() => { if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus(); }, 400);
     document.documentElement.classList.remove('panel-open', 'journey-open');
     document.body.classList.remove('panel-open', 'journey-open');
     hideLocationTooltip();
@@ -620,6 +624,9 @@ function initJourneyPanel() {
   }
 
   closeBtn.addEventListener('click', closeJourney);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !overlay.classList.contains('hidden')) closeJourney();
+  });
   overlay.addEventListener('click', e => { if (e.target === overlay) closeJourney(); });
 
   // Changement de langue dynamique (menu déroulant EN / FR / NL)

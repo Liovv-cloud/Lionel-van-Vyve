@@ -4,9 +4,12 @@
    ► Modifier la vitesse : lerp (0.05 = très lent, 0.15 = rapide)
    ================================================================ */
 
+// 2026-12-20 (D9): no wheel smoothing when the visitor asks for reduced motion
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const lenis = new Lenis({
   lerp: 0.08,           // Fluidité du smooth scroll
-  smoothWheel: true,    // Lissage molette
+  smoothWheel: !prefersReducedMotion,    // Lissage molette
   wheelMultiplier: 1,   // Vitesse molette (augmenter si trop lent)
   touchMultiplier: 2,   // Vitesse tactile mobile
 });
