@@ -69,7 +69,7 @@
     card.setAttribute('data-ready', '');
   }
 
-  img.style.transition = reduceMotion ? 'none' : 'transform 0.7s cubic-bezier(0.65, 0, 0.35, 1)';
+  img.style.transition = reduceMotion ? 'none' : 'transform 1.3s cubic-bezier(0.65, 0, 0.35, 1), filter 2.4s ease-in-out'; // filter: black and white -> colour (D34)
   new MutationObserver(() => requestAnimationFrame(layout))
     .observe(box, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('resize', () => requestAnimationFrame(layout));

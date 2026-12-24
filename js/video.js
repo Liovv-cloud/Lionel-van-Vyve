@@ -197,6 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Vidéo 9 ──
   video9.addEventListener('ended', () => {
     videoStates.v9 = 'done';
+    stopClip();
     hideVideoScrollHint();
     video9.classList.add('hidden');
     bureauLayer.classList.remove('hidden');
@@ -240,6 +241,64 @@ document.addEventListener('DOMContentLoaded', () => {
     hideVideoScrollHint();
     // Bloquer le scroll pendant la lecture (Lenis)
     if (window.lenisInstance) window.lenisInstance.stop();
+  }
+
+  /* 2026-12-24 (D34): the phone appears in black and white, then takes its colour (transition set in contact-screen.js); after a click on Contact and after the scrolled video. */
+  let colourTimer = 0;
+  function showContact() {
+    telRevealed = true;
+    clearTimeout(colourTimer);
+    img14.classList.add('hidden');
+    telClickZone.classList.add('hidden');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    img15.classList.toggle('colored', calm);
+    img15.classList.remove('hidden');
+    info15.classList.remove('hidden');
+    if (!calm) colourTimer = setTimeout(() => img15.classList.add('colored'), 1300); // once the phone is in place
+  }
+
+  /* 2026-12-24 (D31): a click on Portfolio / CV plays only the end of the video that leads
+     to the desk, silent; its 'ended' handler then opens the desk.
+     The video has a splice at 5.25 s (the framing jumps): start well after it. */
+  const DESK_ZOOM_START = 6.0;
+  let clip = null; // the video now played by a click
+  let clipRun = 0; // a newer navigation cancels the older one
+  function stopClip() { clipRun++; clip = null; }
+  function playVideoEnd(video, from, openStep) {
+    const run = ++clipRun;
+    const live = () => run === clipRun;
+    clip = video;
+    const giveUp = () => { // the video cannot play: the step opens directly
+      if (!live()) return;
+      stopClip();
+      video.pause();
+      video.classList.add('hidden');
+      openStep();
+    };
+    hideVideoScrollHint();
+    video.classList.add('hidden'); // no flash of the first frame while seeking
+    video.muted = true; // the scrolled videos keep their sound
+    const guard = setTimeout(giveUp, 4000);
+    const onSeeked = () => {
+      if (!live()) return;
+      clearTimeout(guard);
+      if (video.currentTime < from - 0.5) return giveUp();
+      video.classList.remove('hidden');
+      if (video.animate) video.animate([{ opacity: 0, offset: 0 }], { duration: 450, easing: 'ease-out' }); // soft start
+      video.play().catch(giveUp);
+    };
+    const seek = () => {
+      if (!live()) return;
+      video.addEventListener('seeked', onSeeked, { once: true });
+      video.currentTime = from;
+    };
+    if (video.seekable.length && video.seekable.end(0) > from) { seek(); return; }
+    // not loaded yet, or a server without byte ranges (python http.server): take the whole file
+    fetch(video.currentSrc || video.src).then(r => r.ok ? r.blob() : Promise.reject()).then(b => {
+      if (!live()) return;
+      video.addEventListener('loadedmetadata', seek, { once: true });
+      video.src = URL.createObjectURL(b);
+    }).catch(giveUp);
   }
 
   /* Réinitialise une vidéo scroll quand on remonte (scroll back). */
@@ -369,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Synchroniser le son de toutes les vidéos avec le bouton
       [video1, video3, video5, video7, video9, video13].forEach(v => {
-        if (v) v.muted = nowMuted;
+        if (v) v.muted = nowMuted || v === clip;
       });
     });
   }
@@ -599,11 +658,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     video13.addEventListener('ended', () => {
       video13.classList.add('hidden');
-      telRevealed = true;
-      img14.classList.add('hidden');
-      telClickZone.classList.add('hidden');
-      img15.classList.remove('hidden');
-      info15.classList.remove('hidden');
+      showContact();
     });
   }
 
@@ -852,6 +907,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function goToStep(step) {
+    // second click during the zoom: let it finish
+    if (step === 4 && clip === video9) return;
+    const deskOpen = videoStates.v9 === 'done' && currentSegment === 3;
+    const contactOpen = telRevealed && currentSegment === 4;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stopClip();
     // Si un modal est ouvert, le fermer proprement
     if (document.documentElement.classList.contains('panel-open') || document.body.classList.contains('panel-open')) {
       if (typeof closeJourney === 'function') closeJourney();
@@ -1002,28 +1063,38 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetY = start + (SEG2_END - 0.005) * (end - start);
       window.scrollTo(0, targetY);
     } else if (step === 4) {
-      // Step 4: Desk / Bureau -> Aller directement au bureau interactif sans vidéo
+      // Step 4: Desk / Bureau -> fin de la vidéo 9 (zoom sur le bureau) puis bureau interactif
       if (currentIntroStep < 4) {
         if (skipIntroBtn) skipIntroBtn.click();
       }
       resetSubsequentVideos(4);
       videoStates.v5 = 'done';
       videoStates.v7 = 'done';
-      videoStates.v9 = 'done';
       if (video5) video5.classList.add('hidden');
       if (video7) video7.classList.add('hidden');
       if (video9) video9.classList.add('hidden');
       activateSlide(slideScroll3);
-      if (bureauLayer) bureauLayer.classList.remove('hidden');
-      if (img10) img10.classList.remove('hidden');
-      if (typeof resetBureauImages === 'function') resetBureauImages();
       if (whiteVignette) whiteVignette.style.opacity = '';
+      const showDesk = () => {
+        videoStates.v9 = 'done';
+        bureauLayer.classList.remove('hidden');
+        resetBureauImages();
+        if (window.lenisInstance) window.lenisInstance.start();
+        scheduleBureauDemo();
+      };
+      // already on the desk, or reduced motion: no zoom
+      const zoom = !deskOpen && !calm;
+      if (!zoom) showDesk();
+      else { videoStates.v9 = 'playing'; hideAllBureauImages(); bureauLayer.classList.add('hidden'); } // before the scroll, so that it does not start the whole video
 
       const targetY = start + (SEG2_END + 0.85 * (SEG3_END - SEG2_END)) * (end - start);
       window.scrollTo(0, targetY);
-      scheduleBureauDemo();
+      if (zoom) {
+        if (window.lenisInstance) window.lenisInstance.stop(); // 'ended' or showDesk starts it again
+        playVideoEnd(video9, DESK_ZOOM_START, showDesk);
+      }
     } else if (step === 5) {
-      // Step 5: Contact -> Aller directement au téléphone sans vidéo
+      // Step 5: Contact -> contacts tout de suite, le téléphone passe du N&B à la couleur
       if (currentIntroStep < 4) {
         if (skipIntroBtn) skipIntroBtn.click();
       }
@@ -1040,11 +1111,7 @@ document.addEventListener('DOMContentLoaded', () => {
       video13Played = true;
 
       // 2026-12-20 (D6 fix 1): contact step opens on the contacts directly.
-      telRevealed = true;
-      if (img14) img14.classList.add('hidden');
-      if (telClickZone) telClickZone.classList.add('hidden');
-      if (img15) img15.classList.remove('hidden');
-      if (info15) info15.classList.remove('hidden');
+      if (!contactOpen) showContact();
       if (bureauLayer) bureauLayer.classList.add('hidden');
 
       const targetY = start + 0.999 * (end - start);
@@ -1094,9 +1161,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // BOUTON "ALLER AU BUREAU" — saute directement dans le segment 3
   if (jumpToBureauBtn) {
-    jumpToBureauBtn.addEventListener('click', () => {
-      window.returnToBureau();
-    });
+    jumpToBureauBtn.addEventListener('click', () => goToStep(4));
   }
 
   function activateSlide(targetSlide) {
